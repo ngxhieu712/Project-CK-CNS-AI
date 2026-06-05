@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Kỹ Năng Số | Nguyễn Văn A</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    :root {
+      --ink:       #0e0e0e;
+      --paper:     #f5f0e8;
+      --cream:     #faf7f2;
+      --accent:    #c8502a;
+      --accent2:   #2a6fc8;
+      --gold:      #d4a843;
+      --muted:     #6b6459;
+      --line:      #ddd5c8;
+      --card-bg:   #ffffff;
+      --shadow:    rgba(14,14,14,0.08);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-mono:    'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       SCROLLBAR
+    ============================================= */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* =============================================
+       NAVIGATION
+    ============================================= */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 5vw;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* =============================================
+       HERO / TRANG GIỚI THIỆU
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      padding-top: 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5vw 6rem 8vw;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.3rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--muted);
+      background: var(--cream);
+      letter-spacing: 0.05em;
+    }
+    .tag.accent { border-color: var(--accent); color: var(--accent); background: transparent; }
+
+    .hero-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .info-item { }
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+    .info-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #a83e1f; transform: translateY(-1px); }
+
+    /* Hero Right — ảnh sinh viên */
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .hero-photo-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =============================================
+       IMAGE PLACEHOLDER STYLE (xóa khi có ảnh thật)
+    ============================================= */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2820 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-align: center;
+      gap: 0.5rem;
+    }
+    .img-placeholder svg { opacity: 0.2; }
+
+    /* Hero overlay decoration */
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, var(--ink) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Decorative vertical text */
+    .hero-vertical-text {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.15);
+      white-space: nowrap;
+    }
+
+    /* =============================================
+       SECTION COMMONS
+    ============================================= */
+    section {
+      padding: 6rem 8vw;
+      position: relative;
+    }
+
+    section:nth-child(even) {
+      background: var(--cream);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-number {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--line);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .section-meta { }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* =============================================
+       TASK CARDS
+    ============================================= */
+    .task-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .task-card:hover {
+      box-shadow: 0 12px 40px var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .task-card-header {
+      padding: 1.5rem 1.5rem 1rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .task-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .task-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .task-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .task-body { padding: 1.5rem; }
+
+    .task-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.75;
+    }
+
+    /* =============================================
+       SCREENSHOT FRAMES
+    ============================================= */
+    .screenshot-frame {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      background: #f0ece4;
+    }
+
+    .screenshot-bar {
+      background: #e0dbd2;
+      padding: 0.4rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .screenshot-content {
+      /* Thay thế bằng thẻ <img> của bạn */
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem;
+      background: white;
+    }
+
+    /* Real screenshot image inside frame */
+    .screenshot-content img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .screenshot-caption {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+      padding-left: 0.25rem;
+    }
+
+    /* =============================================
+       STEPS LIST
+    ============================================= */
+    .steps-list {
+      list-style: none;
+      counter-reset: step-counter;
+      margin-bottom: 1rem;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      background: rgba(200,80,42,0.08);
+      padding: 0.25rem 0.4rem;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* =============================================
+       TABLE (Task 2 — danh sách tài liệu)
+    ============================================= */
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+    }
+
+    .ref-table th {
+      background: var(--ink);
+      color: white;
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .ref-table td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      vertical-align: top;
+    }
+
+    .ref-table tr:hover td { background: var(--paper); }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+    }
+    .badge-high { background: #d4edda; color: #155724; }
+    .badge-mid  { background: #fff3cd; color: #856404; }
+    .badge-low  { background: #f8d7da; color: #721c24; }
+
+    /* =============================================
+       PROMPT COMPARISON (Task 3)
+    ============================================= */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prompt-box {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .prompt-box-header {
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+    }
+    .ph-basic  { background: #f0ece4; color: var(--muted); }
+    .ph-improved { background: #e8f0f8; color: var(--accent2); }
+    .ph-advanced { background: #fdf3ee; color: var(--accent); }
+
+    .prompt-box-body {
+      padding: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--ink);
+      line-height: 1.7;
+      background: white;
+    }
+
+    .prompt-box-body code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--paper);
+      padding: 0.1rem 0.3rem;
+      border-radius: 2px;
+      color: var(--accent);
+    }
+
+    /* =============================================
+       TOOLS GRID (Task 4 — hợp tác trực tuyến)
+    ============================================= */
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tool-chip {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1rem;
+      text-align: center;
+      background: white;
+      transition: border-color 0.2s;
+    }
+    .tool-chip:hover { border-color: var(--accent); }
+
+    .tool-chip-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .tool-chip-name { font-weight: 600; font-size: 0.82rem; margin-bottom: 0.2rem; }
+    .tool-chip-type { font-family: var(--font-mono); font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* =============================================
+       TIMELINE (Task 5 — AI sáng tạo)
+    ============================================= */
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.3rem;
+      top: 0.4rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .timeline-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-heading {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       PRINCIPLES (Task 6 — AI có trách nhiệm)
+    ============================================= */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .principle-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 4px 4px 0;
+      padding: 1.25rem;
+    }
+
+    .principle-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--line);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .principle-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .principle-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       INFOGRAPHIC SECTION
+    ============================================= */
+    .infographic-container {
+      background: var(--ink);
+      color: white;
+      border-radius: 6px;
+      overflow: hidden;
+      padding: 2.5rem;
+    }
+
+    .infographic-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .infographic-sub {
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2rem;
+    }
+
+    .infographic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .info-cell {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .info-cell-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .info-cell-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--gold); }
+    .info-cell-text { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+    /* =============================================
+       TỔNG KẾT / CONCLUSION
+    ============================================= */
+    #conclusion {
+      background: var(--ink);
+      color: white;
+    }
+
+    #conclusion .section-number { color: rgba(255,255,255,0.06); }
+    #conclusion .section-title  { color: white; }
+    #conclusion .section-eyebrow { color: var(--gold); }
+    #conclusion .section-header { border-bottom-color: rgba(255,255,255,0.1); }
+
+    .conclusion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .conclusion-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+
+    .skills-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .skill-bar-item { }
+
+    .skill-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .skill-bar-label span:first-child { color: rgba(255,255,255,0.7); }
+    .skill-bar-label span:last-child  { font-family: var(--font-mono); color: var(--gold); font-size: 0.7rem; }
+
+    .skill-track {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      border-radius: 2px;
+      animation: fillBar 1.2s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes fillBar {
+      from { width: 0 !important; }
+    }
+
+    /* =============================================
+       LESSONS LEARNED
+    ============================================= */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .lesson-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      padding: 1.5rem;
+    }
+
+    .lesson-emoji { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .lesson-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.5rem; color: white; }
+    .lesson-text  { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: #060606;
+      padding: 2rem 8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-right {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* =============================================
+       UTILITY
+    ============================================= */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 2rem 0;
+    }
+
+    .highlight-box {
+      background: rgba(200,80,42,0.06);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .full-width-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .full-width-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .full-width-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* stagger helpers */
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGATION
+  ============================================= -->
+  <nav>
+    <a class="nav-logo" href="#hero">Portfolio<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Giới thiệu</a></li>
+      <li><a href="#task1">NV1</a></li>
+      <li><a href="#task2">NV2</a></li>
+      <li><a href="#task3">NV3</a></li>
+      <li><a href="#task4">NV4</a></li>
+      <li><a href="#task5">NV5</a></li>
+      <li><a href="#task6">NV6</a></li>
+      <li><a href="#conclusion">Tổng kết</a></li>
+    </ul>
+  </nav>
+
+  <!-- =============================================
+       HERO — TRANG GIỚI THIỆU
+  ============================================= -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow fade-in">Portfolio Kỹ Năng Số</div>
+      <h1 class="hero-name fade-in delay-1">Nguyễn<br/>Trung Hiếu</h1>
+      <p class="hero-title fade-in delay-2">Sinh viên Công nghệ Thông tin</p>
+      <p class="hero-desc fade-in delay-3">
+        Đây là portfolio cá nhân tổng hợp các kết quả thực hành trong học phần
+        <strong>Kỹ Năng Số</strong>. Mỗi nhiệm vụ phản ánh quá trình học tập,
+        thực hành và phản tư của tôi trong việc ứng dụng công nghệ vào học tập
+        và nghiên cứu.
+      </p>
+
+      <div class="hero-tags fade-in delay-3">
+        <span class="tag accent">Quản lý tệp tin</span>
+        <span class="tag accent">Tìm kiếm học thuật</span>
+        <span class="tag accent">Prompt Engineering</span>
+        <span class="tag">Hợp tác trực tuyến</span>
+        <span class="tag">AI sáng tạo</span>
+        <span class="tag">Đạo đức AI</span>
+      </div>
+
+      <div class="hero-info fade-in delay-4">
+        <div class="info-item">
+          <div class="info-label">Họ và tên</div>
+          <div class="info-value">Nguyễn Trung Hiếu</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Mã sinh viên</div>
+          <div class="info-value">25020155</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Ngành học</div>
+          <div class="info-value">Công nghệ Thông tin</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Năm học</div>
+          <div class="info-value">2025 – 2026</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Học phần</div>
+          <div class="info-value">Nhập môn Công nghệ số - Trí tuệ nhân tạo</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Trường</div>
+          <div class="info-value">Đại học Công nghệ</div>
+        </div>
+      </div>
+
+      <a href="#task1" class="btn-primary fade-in delay-4">
+        Xem các nhiệm vụ
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Hero Right: ẢNH SINH VIÊN -->
+    <div class="hero-right">
+      <div class="hero-photo-wrap">
+        <!--
+          =============================================
+          ẢNH 1: ẢNH ĐẠI DIỆN SINH VIÊN (HERO)
+          - Thay thế toàn bộ div.img-placeholder bên dưới bằng:
+            <img src="path/to/your-photo.jpg" alt="Ảnh sinh viên"
+                 style="width:100%; height:100%; object-fit:cover; object-position:top;" />
+          - Kích thước khuyến nghị: tối thiểu 800×1000px, dạng dọc (portrait)
+          - Ảnh nên có background trung tính hoặc tối để hòa hợp với nền đen
+          =============================================
+        -->
+        <!-- <div class="img-placeholder" style="width:100%;height:100%;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <span>[ẢNH 1]<br/>Ảnh đại diện sinh viên<br/>portrait, tối thiểu 800×1000px]</span>
+        </div> -->
+        <img src = "img/ảnh đại diện.png"/>
+      </div>
+      <div class="hero-vertical-text"></div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 1 — QUẢN LÝ TỆP VÀ THƯ MỤC
+  ============================================= -->
+  <section id="task1">
+    <div class="section-header">
+      <div class="section-number">01</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 1</div>
+        <h2 class="section-title">Quản lý Tệp và Thư mục</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Mục tiêu:</strong> Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển và xóa tệp tin &amp; thư mục trên Windows.
+      Bao gồm thao tác với Recycle Bin và thực hành đặt tên theo quy tắc.
+    </div>
+
+    <div class="two-col" style="margin-bottom:2rem;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Cấu trúc thư mục đã tạo</h3>
+        <ul class="steps-list">
+          <li>Mở File Explorer bằng tổ hợp <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">Windows + E</code></li>
+          <li>Truy cập ổ D: → tạo thư mục <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">ThucHanh_NguyenTrungHieu</code></li>
+          <li>Tạo tệp <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">GhiChu.txt</code> → đổi tên thành <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">GhiChuQuanTrong.txt</code></li>
+          <li>Tạo thư mục con <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">TaiLieu</code> bên trong</li>
+          <li>Copy <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">GhiChuQuanTrong.txt</code> vào TaiLieu bằng <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">Ctrl+C / Ctrl+V</code></li>
+          <li>Tạo <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">DiChuyen.txt</code> rồi di chuyển vào TaiLieu</li>
+          <li>Xóa <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">GhiChuQuanTrong.txt</code> vào Recycle Bin (Delete)</li>
+          <li>Xóa vĩnh viễn <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4nm;border-radius:2px;">DiChuyen.txt</code> bằng <code style="font-family:var(--font-mono);font-size:0.78rem;background:var(--paper);padding:0.1rem 0.4rem;border-radius:2px;">Shift+Delete</code></li>
+          <li>Khôi phục tệp từ Recycle Bin bằng Restore</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Quy tắc đặt tên & giải thích</h3>
+        <div class="full-width-card" style="margin-bottom:1rem;">
+          <h4>Nguyên tắc đặt tên thư mục</h4>
+          <p>Sử dụng dạng <strong>PascalCase</strong> kết hợp underscore để phân tách phần loại và nội dung: <code style="font-family:var(--font-mono);font-size:0.78rem;">ThucHanh_HoTenSinhVien</code>. Điều này giúp dễ sắp xếp theo bảng chữ cái và tránh nhầm lẫn với thư mục hệ thống.</p>
+        </div>
+        <div class="full-width-card">
+          <h4>Nguyên tắc đặt tên tệp tin</h4>
+          <p>Tệp văn bản được đặt theo <strong>chức năng + trạng thái</strong>: <code style="font-family:var(--font-mono);font-size:0.78rem;">GhiChuQuanTrong.txt</code>. Không dùng dấu cách, dấu tiếng Việt trong tên tệp để tránh lỗi trên các hệ thống khác nhau.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREENSHOTS TASK 1 -->
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Minh chứng hình ảnh</h3>
+    <div class="task-grid">
+
+      <!-- Screenshot 1 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 2: Tạo thư mục ThucHanh_NguyenVanA
+              - Thêm thẻ <img src="anh-tao-thu-muc.png" alt="Tạo thư mục" />
+              - Nên chụp cả cửa sổ File Explorer hiển thị tên thư mục mới
+              - Kích thước khuyến nghị: 800×500px trở lên
+            -->
+            <img src = "img/ThucHanh_NguyenTrungHieu.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.1 — Tạo thư mục và đặt tên theo quy tắc</p>
+      </div>
+
+      <!-- Screenshot 2 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 3: Tạo và đổi tên tệp GhiChuQuanTrong.txt
+              - Thêm thẻ <img src="anh-doi-ten-tep.png" alt="Đổi tên tệp" />
+              - Chụp lúc đang gõ tên mới trong hộp rename hoặc sau khi đổi xong
+              - Kích thước khuyến nghị: 800×500px trở lên
+            -->
+            <img src = "img/GhiChuQuanTrong.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.2 — Đổi tên tệp tin</p>
+      </div>
+
+      <!-- Screenshot 3 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 4: Sao chép tệp vào thư mục TaiLieu (Copy & Paste)
+              - Thêm thẻ <img src="anh-copy-paste.png" alt="Copy Paste" />
+              - Chụp sau khi paste: hiển thị cả 2 tệp ở nguồn và đích
+              - Kích thước khuyến nghị: 800×500px trở lên
+            -->
+            <img src = "img/Copy vào TaiLieu.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.3 — Sao chép tệp tin (Copy & Paste)</p>
+      </div>
+
+      <!-- Screenshot 4 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 5: Di chuyển tệp (Cut & Paste) và kết quả xóa
+              - Thêm thẻ <img src="anh-cut-paste.png" alt="Cut Paste" />
+              - Chụp màn hình thư mục TaiLieu sau khi tệp gốc đã biến mất
+              - Kích thước khuyến nghị: 800×500px trở lên
+            -->
+            <img src = "img/TaiLieu.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.4 — Di chuyển tệp tin (Cut & Paste)</p>
+      </div>
+
+      <!-- Screenshot 5 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 6: Xóa tệp vào Recycle Bin và Xóa vĩnh viễn
+              - Thêm thẻ <img src="anh-recycle-bin.png" alt="Recycle Bin" />
+              - Chụp cửa sổ xác nhận Shift+Delete (hộp thoại "Are you sure?")
+              - Kích thước khuyến nghị: 600×400px trở lên
+            -->
+          <img src = "img/1.8.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.5 — Xóa vĩnh viễn bằng Shift+Delete</p>
+      </div>
+
+      <!-- Screenshot 6 -->
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 7: Khôi phục tệp từ Recycle Bin
+              - Thêm thẻ <img src="anh-restore.png" alt="Restore from Recycle Bin" />
+              - Chụp cửa sổ Recycle Bin → chuột phải → Restore
+              - Kích thước khuyến nghị: 800×500px trở lên
+            -->
+          <img src = "img/1.9.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 1.6 — Khôi phục tệp từ Recycle Bin</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 2 — TÌM KIẾM & ĐÁNH GIÁ THÔNG TIN
+  ============================================= -->
+  <section id="task2">
+    <div class="section-header">
+      <div class="section-number">02</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 2</div>
+        <h2 class="section-title">Tìm kiếm &amp; Đánh giá Thông tin</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Chủ đề đã chọn:</strong> Ứng dụng Trí tuệ nhân tạo trong giáo dục đại học tại Việt Nam.
+      Thực hiện tìm kiếm từ 4 loại nguồn: cơ sở dữ liệu học thuật, tạp chí khoa học, sách chuyên khảo và nguồn mở.
+    </div>
+
+    <div class="two-col" style="margin-bottom:2.5rem;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Toán tử tìm kiếm nâng cao đã dùng</h3>
+        <div class="full-width-card">
+          <h4>Trên Google Scholar</h4>
+          <p>
+            <code style="font-family:var(--font-mono);font-size:0.78rem;">site:scholar.google.com "AI in higher education" filetype:pdf</code><br/><br/>
+            <code style="font-family:var(--font-mono);font-size:0.78rem;">"artificial intelligence" AND "Vietnam" AND "education" -"primary school"</code><br/><br/>
+            <code style="font-family:var(--font-mono);font-size:0.78rem;">intitle:"AI education" OR intitle:"machine learning" site:edu.vn</code>
+          </p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Minh chứng tìm kiếm</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 8: Kết quả tìm kiếm Google Scholar với toán tử nâng cao
+              - Thêm thẻ <img src="anh-google-scholar.png" alt="Google Scholar search" />
+              - Chụp trang kết quả tìm kiếm, thanh địa chỉ nên hiển thị URL
+              - Kích thước khuyến nghị: 1024×600px trở lên
+            -->
+          <img src = "img/2.1.png"/>
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 2.1 — Tìm kiếm nâng cao trên Google Scholar</p>
+      </div>
+    </div>
+
+    <!-- Bảng tổng hợp tài liệu -->
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Bảng tổng hợp &amp; đánh giá độ tin cậy</h3>
+    <div style="overflow-x:auto; margin-bottom:1.5rem;">
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tác giả &amp; Năm</th>
+            <th>Tiêu đề</th>
+            <th>Loại nguồn</th>
+            <th>Cơ quan XB</th>
+            <th>Trích dẫn</th>
+            <th>Độ tin cậy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Baker &amp; Smith (2022)</td>
+            <td>AI Tools in Higher Education: A Systematic Review</td>
+            <td>Bài báo KH</td>
+            <td>Computers &amp; Education</td>
+            <td>245</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Nguyen et al. (2023)</td>
+            <td>Chatbot Adoption in Vietnamese Universities</td>
+            <td>Bài báo KH</td>
+            <td>IEEE Access</td>
+            <td>87</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Holmes et al. (2019)</td>
+            <td>Artificial Intelligence In Education</td>
+            <td>Sách chuyên khảo</td>
+            <td>UCL Press</td>
+            <td>1,240</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Trần Văn B (2023)</td>
+            <td>Ứng dụng AI trong dạy học đại học VN</td>
+            <td>Bài báo KH</td>
+            <td>Tạp chí GD Việt Nam</td>
+            <td>32</td>
+            <td><span class="badge badge-mid">Trung bình</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Zawacki-Richter (2019)</td>
+            <td>Systematic Review of AI in Higher Education</td>
+            <td>Bài báo KH</td>
+            <td>Int. J. Educational Technology</td>
+            <td>892</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Phan Thị C (2024)</td>
+            <td>ChatGPT trong lớp học: Cơ hội và thách thức</td>
+            <td>Bài báo KH</td>
+            <td>VNU Journal of Science</td>
+            <td>14</td>
+            <td><span class="badge badge-mid">Trung bình</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>UNESCO (2023)</td>
+            <td>Guidance for Generative AI in Education</td>
+            <td>Nguồn mở</td>
+            <td>UNESCO</td>
+            <td>N/A</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Roll &amp; Wylie (2016)</td>
+            <td>Evolution and Revolution in AI in Education</td>
+            <td>Tạp chí KH</td>
+            <td>Int. J. AI in Education</td>
+            <td>567</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Blog GD số (2024)</td>
+            <td>10 công cụ AI hỗ trợ học tập phổ biến</td>
+            <td>Nguồn mở</td>
+            <td>Edutech VN Blog</td>
+            <td>N/A</td>
+            <td><span class="badge badge-low">Thấp</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Bộ GD&amp;ĐT (2023)</td>
+            <td>Đề án chuyển đổi số ngành giáo dục 2025</td>
+            <td>Nguồn mở</td>
+            <td>Chính phủ Việt Nam</td>
+            <td>N/A</td>
+            <td><span class="badge badge-high">Cao</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Screenshot kết quả tìm kiếm thêm -->
+    <div class="task-grid">
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 9: Kết quả tìm kiếm từ cơ sở dữ liệu thư viện trường
+              - Thêm thẻ <img src="anh-thu-vien-truong.png" alt="Thư viện trường" />
+              - Chụp giao diện cổng tra cứu thư viện, hiển thị kết quả tìm kiếm
+              - Kích thước khuyến nghị: 1024×600px trở lên
+            -->
+          <img src = "img/2.2.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 2.2 — Tìm kiếm qua CSDL thư viện trường</p>
+      </div>
+      <div>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 10: Trang chi tiết một bài báo trên IEEE/Scopus/Web of Science
+              - Thêm thẻ <img src="anh-bai-bao-ieee.png" alt="Bài báo IEEE" />
+              - Chụp trang abstract của bài báo, hiển thị thông tin tác giả, tạp chí, số trích dẫn
+              - Kích thước khuyến nghị: 1024×600px trở lên
+            -->
+          <img src = "img/2.3.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 2.3 — Chi tiết bài báo khoa học trên IEEE</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 3 — VIẾT PROMPT HIỆU QUẢ
+  ============================================= -->
+  <section id="task3">
+    <div class="section-header">
+      <div class="section-number">03</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 3</div>
+        <h2 class="section-title">Viết Prompt Hiệu quả</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Công cụ thử nghiệm:</strong> ChatGPT (GPT-4). Ba tác vụ được chọn: (1) Tóm tắt tài liệu học thuật, (2) Giải thích khái niệm phức tạp, (3) Tạo bộ câu hỏi ôn tập.
+    </div>
+
+    <!-- TÁC VỤ 1 -->
+    <div class="full-width-card">
+      <h4 style="color:var(--accent);">Tác vụ 1 — Tóm tắt tài liệu học thuật</h4>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-basic">Cơ bản</div>
+          <div class="prompt-box-body">
+            Tóm tắt bài báo này cho tôi.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-improved">Cải tiến</div>
+          <div class="prompt-box-body">
+            Hãy tóm tắt bài báo này trong khoảng 200 từ. Tập trung vào: (1) mục tiêu nghiên cứu, (2) phương pháp, (3) kết quả chính, (4) ý nghĩa thực tiễn.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-advanced">Nâng cao</div>
+          <div class="prompt-box-body">
+            <code>Vai trò:</code> Bạn là trợ lý học thuật chuyên tóm tắt nghiên cứu khoa học.<br/><br/>
+            <code>Nhiệm vụ:</code> Tóm tắt bài báo theo cấu trúc IMRAD (Introduction, Methods, Results, Discussion) trong 200–250 từ.<br/><br/>
+            <code>Yêu cầu:</code> Dùng ngôn ngữ học thuật, trích dẫn số liệu cụ thể nếu có, kết thúc bằng 1 câu nhận định tầm quan trọng của nghiên cứu.
+          </div>
+        </div>
+      </div>
+
+      <!-- Screenshot so sánh kết quả -->
+      <div class="screenshot-frame" style="margin-top:0.5rem;">
+        <div class="screenshot-bar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        </div>
+        <div class="screenshot-content">
+          <!--
+            ẢNH 11: So sánh kết quả 3 phiên bản prompt Tác vụ 1
+            - Thêm thẻ <img src="anh-prompt-task1.png" alt="So sánh prompt tác vụ 1" />
+            - Chụp màn hình ChatGPT hiển thị câu trả lời từ 3 prompt (có thể là 1 hoặc nhiều ảnh)
+            - Kích thước khuyến nghị: 1200×700px trở lên
+          -->
+        <div style = "display: flex; justify-content: space-between; margin: auto; width: 100%; height: 100%;">
+          <div>
+          <img src = "img/3.1.1.png"/>
+          </div>
+          <div>
+          <img src = "img/3.1.2.png"/>
+          </div>
+          <div>
+          <img src = "img/3.1.3.png"/>
+          </div>
+        </div>
+          
+            
+        </div>
+      </div>
+      <p class="screenshot-caption">Hình 3.1 — Kết quả so sánh prompt Tác vụ 1</p>
+    </div>
+
+    <!-- TÁC VỤ 2 -->
+    <div class="full-width-card">
+      <h4 style="color:var(--accent2);">Tác vụ 2 — Giải thích khái niệm phức tạp</h4>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-basic">Cơ bản</div>
+          <div class="prompt-box-body">
+            Giải thích thuật toán Backpropagation.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-improved">Cải tiến</div>
+          <div class="prompt-box-body">
+            Giải thích thuật toán Backpropagation cho sinh viên năm 2 ngành CNTT, chưa có kiến thức sâu về đạo hàm. Dùng ngôn ngữ đơn giản và ví dụ thực tế. Độ dài: 300 từ.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-advanced">Nâng cao</div>
+          <div class="prompt-box-body">
+            <code>Vai trò:</code> Giáo viên dạy Machine Learning có 10 năm kinh nghiệm.<br/><br/>
+            <code>Đối tượng:</code> Sinh viên năm 2 CNTT, biết Python cơ bản.<br/><br/>
+            <code>Yêu cầu:</code> Giải thích Backpropagation theo 3 bước: (1) analogie dễ hiểu, (2) cơ chế toán học đơn giản hoá, (3) ví dụ code Python 10 dòng.<br/><br/>
+            <code>Ví dụ tương tự bạn có thể dùng:</code> "Giống như học từ lỗi sai trong bài kiểm tra..."
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÁC VỤ 3 -->
+    <div class="full-width-card">
+      <h4 style="color:var(--gold);">Tác vụ 3 — Tạo bộ câu hỏi ôn tập</h4>
+      <div class="prompt-grid">
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-basic">Cơ bản</div>
+          <div class="prompt-box-body">
+            Tạo câu hỏi ôn tập về mạng nơ-ron nhân tạo.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-improved">Cải tiến</div>
+          <div class="prompt-box-body">
+            Tạo 10 câu hỏi ôn tập về mạng nơ-ron nhân tạo ở 3 cấp độ: nhớ (3 câu), hiểu (4 câu), áp dụng (3 câu). Mỗi câu kèm đáp án gợi ý.
+          </div>
+        </div>
+        <div class="prompt-box">
+          <div class="prompt-box-header ph-advanced">Nâng cao</div>
+          <div class="prompt-box-body">
+            <code>Vai trò:</code> Chuyên gia xây dựng ngân hàng câu hỏi thi trắc nghiệm theo khung Bloom.<br/><br/>
+            <code>Chủ đề:</code> Mạng nơ-ron nhân tạo — chương 3 giáo trình Deep Learning (Goodfellow, 2016).<br/><br/>
+            <code>Định dạng output:</code> JSON gồm array 12 câu, mỗi câu có: question, level (Bloom), options (A-D), correct_answer, explanation.
+          </div>
+        </div>
+      </div>
+
+      <div class="screenshot-frame" style="margin-top:0.75rem;">
+        <div class="screenshot-bar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        </div>
+        <div class="screenshot-content">
+          <!--
+            ẢNH 12: Kết quả prompt nâng cao Tác vụ 3 — output JSON câu hỏi
+            - Thêm thẻ <img src="anh-prompt-task3-json.png" alt="Prompt output JSON" />
+            - Chụp màn hình phản hồi của ChatGPT khi nhận prompt nâng cao, ưu tiên hiển thị output JSON
+            - Kích thước khuyến nghị: 1200×700px trở lên
+          -->
+          <div style = "display: flex; justify-content: space-between; margin: auto; width: 100%; height: 100%;">
+          <div>
+          <img src = "img/3.2.1.png"/>
+          </div>
+          <div>
+          <img src = "img/3.2.2.png"/>
+          </div>
+          <div>
+          <img src = "img/3.2.3.png"/>
+          </div>
+        </div>
+          
+        </div>
+      </div>
+      <p class="screenshot-caption">Hình 3.2 — Kết quả prompt nâng cao Tác vụ 3 (định dạng JSON)</p>
+    </div>
+
+    <!-- Phân tích -->
+    <div class="two-col">
+      <div class="full-width-card">
+        <h4>Phân tích: Tại sao prompt nâng cao hiệu quả hơn?</h4>
+        <ul class="steps-list" style="margin-bottom:0;">
+          <li><strong>Role Prompting</strong> định hình góc nhìn và chuyên môn của AI, thu hẹp không gian đầu ra.</li>
+          <li><strong>Bối cảnh rõ ràng</strong> về đối tượng giúp AI điều chỉnh ngôn ngữ và độ phức tạp phù hợp.</li>
+          <li><strong>Định dạng output cụ thể</strong> (JSON, IMRAD) loại bỏ sự mơ hồ, tiết kiệm thời gian chỉnh sửa.</li>
+          <li><strong>Few-shot examples</strong> "bẻ hướng" AI theo mẫu mong muốn thay vì dự đoán ý định.</li>
+        </ul>
+      </div>
+      <div class="full-width-card">
+        <h4>Nguyên tắc tổng hợp</h4>
+        <ul class="steps-list" style="margin-bottom:0;">
+          <li>Luôn chỉ định <strong>vai trò</strong> (Role) trước khi mô tả nhiệm vụ.</li>
+          <li>Xác định rõ <strong>đối tượng đọc</strong> và mức độ chuyên môn.</li>
+          <li>Quy định <strong>định dạng đầu ra</strong>: độ dài, cấu trúc, ngôn ngữ.</li>
+          <li>Dùng <strong>ví dụ tương đồng</strong> để minh họa kết quả mong muốn.</li>
+          <li>Tách nhiệm vụ phức tạp thành <strong>nhiều bước</strong> (Chain-of-Thought).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 4 — HỢP TÁC TRỰC TUYẾN
+  ============================================= -->
+  <section id="task4">
+    <div class="section-header">
+      <div class="section-number">04</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 4</div>
+        <h2 class="section-title">Hợp tác Trực tuyến</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Dự án nhóm:</strong> Xây dựng báo cáo nghiên cứu "Tác động của AI đến thị trường lao động Việt Nam 2030".
+      Nhóm 5 thành viên, thực hiện trong 1 tuần bằng 4 công cụ hợp tác trực tuyến.
+    </div>
+
+    <div class="tools-row">
+      <div class="tool-chip">
+        <div class="tool-chip-icon">📋</div>
+        <div class="tool-chip-name">Trello</div>
+        <div class="tool-chip-type">Quản lý dự án</div>
+      </div>
+      <div class="tool-chip">
+        <div class="tool-chip-icon">📝</div>
+        <div class="tool-chip-name">Google Docs</div>
+        <div class="tool-chip-type">Soạn thảo cộng tác</div>
+      </div>
+      <div class="tool-chip">
+        <div class="tool-chip-icon">☁️</div>
+        <div class="tool-chip-name">Google Drive</div>
+        <div class="tool-chip-type">Lưu trữ & chia sẻ</div>
+      </div>
+      <div class="tool-chip">
+        <div class="tool-chip-icon">💬</div>
+        <div class="tool-chip-name">Discord</div>
+        <div class="tool-chip-type">Giao tiếp nhóm</div>
+      </div>
+    </div>
+
+    <div class="task-grid">
+      <!-- Trello -->
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.75rem;">Trello — Quản lý tác vụ</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 13: Bảng Trello của dự án nhóm
+              - Thêm thẻ <img src="anh-trello-board.png" alt="Trello board" />
+              - Chụp toàn bộ board Trello: hiển thị các cột (To Do / In Progress / Done), tên tôi trong card được assign
+              - Kích thước khuyến nghị: 1200×700px trở lên
+            -->
+          <img src = "img/4.1.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 4.1 — Board Trello với các nhiệm vụ được phân công</p>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;">
+          Sử dụng Trello với 3 cột: <em>Backlog → In Progress → Done</em>. Mỗi card được gán nhãn theo ưu tiên (đỏ/vàng/xanh), có deadline và checklist chi tiết. Tôi phụ trách 3 card chính trong tuần thực hiện.
+        </p>
+      </div>
+
+      <!-- Google Docs -->
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.75rem;">Google Docs — Lịch sử chỉnh sửa</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 14: Lịch sử chỉnh sửa Google Docs thể hiện đóng góp cá nhân
+              - Thêm thẻ <img src="anh-gdocs-history.png" alt="Google Docs history" />
+              - Chụp màn hình: File → Version History → See version history
+              - Đảm bảo hiển thị tên/email tài khoản cá nhân trong lịch sử
+              - Kích thước khuyến nghị: 1200×700px trở lên
+            -->
+          <img src = "img/4.2.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 4.2 — Lịch sử đóng góp cá nhân trên Google Docs</p>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;">
+          Google Docs lưu toàn bộ version history với màu riêng biệt cho từng thành viên. Tôi đã thực hiện 12 lần chỉnh sửa, đóng góp khoảng 800 từ vào phần Phân tích Thực trạng.
+        </p>
+      </div>
+
+      <!-- Google Drive -->
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.75rem;">Google Drive — Cấu trúc lưu trữ</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 15: Cấu trúc thư mục Google Drive của dự án
+              - Thêm thẻ <img src="anh-gdrive-structure.png" alt="Google Drive structure" />
+              - Chụp cây thư mục: Dự_an_Nhom → 01_TaiLieu_Tham_Khao / 02_Bao_Cao / 03_Trinh_Bay
+              - Kích thước khuyến nghị: 800×600px trở lên
+            -->
+          <img src = "img/4.3.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 4.3 — Tổ chức thư mục trên Google Drive</p>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;">
+          Thiết lập 3 cấp thư mục: <code style="font-family:var(--font-mono);font-size:0.75rem;">Dự_án → Loại_tài_liệu → Phiên_bản</code>. Tất cả tệp đặt theo quy tắc <code style="font-family:var(--font-mono);font-size:0.75rem;">YYYYMMDD_TenFile_v1.ext</code>. Thiết lập quyền View cho thành viên không phụ trách, Edit cho người trực tiếp làm.
+        </p>
+      </div>
+
+      <!-- Discord -->
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:0.75rem;">Discord — Tương tác nhóm</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content">
+            <!--
+              ẢNH 16: Cuộc trò chuyện nhóm trên Discord
+              - Thêm thẻ <img src="anh-discord-chat.png" alt="Discord group chat" />
+              - Chụp màn hình kênh nhóm: hiển thị username cá nhân, các tin nhắn thảo luận
+              - Có thể che username thành viên khác nếu cần bảo mật
+              - Kích thước khuyến nghị: 800×600px trở lên
+            -->
+          <img src = "img/4.4.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 4.4 — Trao đổi nhóm qua Discord</p>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.7;">
+          Tạo 3 channel riêng biệt: <em>#thong-bao</em>, <em>#thao-luan</em>, <em>#tai-lieu</em>. Trong tuần thực hiện, tôi gửi 18 tin nhắn, phản hồi 100% câu hỏi trong vòng 2 giờ và chủ động nhắc nhở deadline cho 2 thành viên.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 5 — SÁNG TẠO NỘI DUNG VỚI AI
+  ============================================= -->
+  <section id="task5">
+    <div class="section-header">
+      <div class="section-number">05</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 5</div>
+        <h2 class="section-title">Sáng tạo Nội dung với AI</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Dự án:</strong> Infographic "AI và Tương lai Giáo dục Việt Nam 2030" — kết hợp Claude (văn bản), Midjourney (hình ảnh) và Canva AI (thiết kế).
+    </div>
+
+    <div class="two-col" style="margin-bottom:2.5rem;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Quy trình sản xuất</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Bước 1 — Lên ý tưởng</div>
+            <div class="timeline-heading">Xác định thông điệp và cấu trúc nội dung</div>
+            <div class="timeline-text">Dùng Claude để brainstorm 5 angle khác nhau, phân tích ưu nhược điểm từng hướng, chọn góc độ "3 làn sóng AI trong GD 2025–2030".</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Bước 2 — Tạo văn bản</div>
+            <div class="timeline-heading">Viết nội dung với Claude</div>
+            <div class="timeline-text">Sử dụng prompt role-based: "Bạn là chuyên gia truyền thông giáo dục..." để tạo copy ngắn gọn, súc tích cho từng panel của infographic. Chỉnh sửa khoảng 30% đầu ra để phù hợp với giọng điệu cá nhân.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Bước 3 — Tạo hình ảnh</div>
+            <div class="timeline-heading">Sinh hình minh họa với Midjourney</div>
+            <div class="timeline-text">Thử nghiệm 4 prompt khác nhau cho icon chính, chọn style "flat design, minimalist, Vietnamese education theme". Phải tạo 3 biến thể mới tìm được hình ưng ý.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-label">Bước 4 — Thiết kế</div>
+            <div class="timeline-heading">Lắp ráp và hoàn thiện trên Canva AI</div>
+            <div class="timeline-text">Dùng Canva Magic Design để tạo layout ban đầu, sau đó điều chỉnh màu sắc, typography và căn chỉnh thủ công. AI suggestion giúp tiết kiệm ~60% thời gian layout.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Sản phẩm cuối cùng</h3>
+        <div class="screenshot-frame">
+          <div class="screenshot-bar">
+            <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          </div>
+          <div class="screenshot-content" style="min-height:260px;">
+            <!--
+              ẢNH 17: Infographic hoàn chỉnh — sản phẩm cuối
+              - Thêm thẻ <img src="infographic-final.png" alt="Infographic final product" />
+              - Đây là sản phẩm CHÍNH của nhiệm vụ 5, cần hiển thị rõ ràng
+              - Kích thước khuyến nghị: 800×1200px (dọc) hoặc 1200×800px (ngang)
+            -->
+          <img src = "img/5.1.png"/>
+            
+          </div>
+        </div>
+        <p class="screenshot-caption">Hình 5.1 — Sản phẩm infographic hoàn chỉnh</p>
+      </div>
+    </div>
+
+    <!-- So sánh công cụ -->
+    <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">So sánh hiệu quả giữa các công cụ AI</h3>
+    <div class="task-grid" style="margin-bottom:1.5rem;">
+      <div class="full-width-card">
+        <h4>Claude — Tạo văn bản</h4>
+        <p><strong>Điểm mạnh:</strong> Văn bản mạch lạc, tuân thủ cấu trúc yêu cầu, dễ điều chỉnh tone qua prompt. Đặc biệt tốt với nội dung học thuật và cần tư duy logic.</p>
+        <p style="margin-top:0.5rem;"><strong>Hạn chế:</strong> Đôi khi quá formal, cần thêm prompt để điều chỉnh sang phong cách infographic ngắn gọn.</p>
+      </div>
+      <div class="full-width-card">
+        <h4>Midjourney — Tạo hình ảnh</h4>
+        <p><strong>Điểm mạnh:</strong> Chất lượng hình ảnh rất cao, đa dạng style. Phù hợp khi cần hình ảnh concept hoặc minh họa độc đáo.</p>
+        <p style="margin-top:0.5rem;"><strong>Hạn chế:</strong> Khó kiểm soát chi tiết, cần nhiều lần thử, không thể tạo text chính xác trong ảnh. Chi phí cao.</p>
+      </div>
+    </div>
+
+    <div class="screenshot-frame">
+      <div class="screenshot-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TASK 6 — AI CÓ TRÁCH NHIỆM
+  ============================================= -->
+  <section id="task6">
+    <div class="section-header">
+      <div class="section-number">06</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Nhiệm vụ 6</div>
+        <h2 class="section-title">AI Có Trách nhiệm</h2>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>Chính sách tham khảo:</strong> Quy định sử dụng AI trong học tập của Đại học Quốc gia Hà Nội (ban hành 2024) và so sánh với chính sách của MIT OpenCourseWare.
+    </div>
+
+    <div class="two-col" style="margin-bottom:2.5rem;">
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Phân tích vấn đề đạo đức</h3>
+        <div class="full-width-card">
+          <h4>1. Ranh giới giữa hỗ trợ và gian lận học thuật</h4>
+          <p>Sử dụng AI để <em>gợi ý ý tưởng</em> và <em>kiểm tra ngữ pháp</em> là hỗ trợ hợp lý. Dán trực tiếp output AI vào bài nộp mà không khai báo là vi phạm học thuật. Ranh giới nằm ở <strong>sự minh bạch</strong> và <strong>giá trị học tập thực sự</strong> mà sinh viên tự tạo ra.</p>
+        </div>
+        <div class="full-width-card">
+          <h4>2. Quyền sở hữu trí tuệ và trích dẫn</h4>
+          <p>Output của AI không có tác giả rõ ràng, nhưng dữ liệu huấn luyện có thể chứa tác phẩm có bản quyền. Nguyên tắc: <strong>trích dẫn rõ công cụ AI đã dùng</strong> (tên, phiên bản, ngày truy cập) giống như trích dẫn nguồn thông thường.</p>
+        </div>
+        <div class="full-width-card">
+          <h4>3. Tác động đến phát triển kỹ năng</h4>
+          <p>Lạm dụng AI để "làm thay" có thể tạo ra <em>cảm giác năng lực giả tạo</em>: biết kết quả nhưng không hiểu quá trình. Chiến lược khuyến nghị: dùng AI ở <strong>giai đoạn brainstorm</strong> và <strong>kiểm tra lại</strong>, tự làm phần cốt lõi.</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;margin-bottom:1.25rem;">Bộ nguyên tắc cá nhân</h3>
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-num">01</div>
+            <div class="principle-title">Minh bạch hoàn toàn</div>
+            <div class="principle-text">Luôn khai báo đã dùng AI, ghi rõ công cụ và mức độ sử dụng trong bài nộp.</div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">02</div>
+            <div class="principle-title">AI là trợ lý, không phải người làm</div>
+            <div class="principle-text">Tự mình đặt câu hỏi, đánh giá và quyết định; AI chỉ hỗ trợ triển khai.</div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">03</div>
+            <div class="principle-title">Kiểm chứng thông tin</div>
+            <div class="principle-text">Mọi thông tin từ AI đều phải được xác minh qua nguồn đáng tin cậy trước khi sử dụng.</div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">04</div>
+            <div class="principle-title">Tôn trọng bản quyền</div>
+            <div class="principle-text">Không dùng AI để tái tạo nội dung có bản quyền; trích dẫn AI theo chuẩn học thuật.</div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">05</div>
+            <div class="principle-title">Bảo vệ dữ liệu cá nhân</div>
+            <div class="principle-text">Không cung cấp thông tin nhạy cảm (tên người khác, địa chỉ, số ID) cho AI công cộng.</div>
+          </div>
+          <div class="principle-card">
+            <div class="principle-num">06</div>
+            <div class="principle-title">Phản tư liên tục</div>
+            <div class="principle-text">Định kỳ đặt câu hỏi: "Nếu không dùng AI, tôi có học được gì từ việc này không?"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infographic AI có trách nhiệm -->
+    <div class="infographic-container">
+      <div class="infographic-title">Sử dụng AI Có Trách nhiệm trong Học thuật</div>
+      <div class="infographic-sub">Infographic tóm tắt — Nhiệm vụ 6</div>
+      <div class="infographic-grid">
+        <div class="info-cell">
+          <div class="info-cell-icon">✅</div>
+          <div class="info-cell-title">NÊN làm</div>
+          <div class="info-cell-text">Khai báo rõ ràng · Kiểm chứng thông tin · Dùng AI để học nhanh hơn, không phải để né tránh học</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-icon">❌</div>
+          <div class="info-cell-title">KHÔNG NÊN làm</div>
+          <div class="info-cell-text">Nộp nguyên bản AI · Copy mà không hiểu · Tin tuyệt đối vào output · Bỏ qua trích dẫn</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-icon">⚖️</div>
+          <div class="info-cell-title">RANH GIỚI</div>
+          <div class="info-cell-text">Hỗ trợ hợp lý ↔ Gian lận học thuật · Ranh giới = Minh bạch + Giá trị tự tạo ra</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-icon">🔍</div>
+          <div class="info-cell-title">TRÍCH DẪN AI</div>
+          <div class="info-cell-text">Ghi: Công cụ · Phiên bản · Ngày truy cập · Prompt đã dùng</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-icon">🧠</div>
+          <div class="info-cell-title">GIỮ TƯ DUY PHÊ PHÁN</div>
+          <div class="info-cell-text">AI có thể sai · Luôn đặt câu hỏi về kết quả · Tự phán đoán và quyết định</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-icon">🌱</div>
+          <div class="info-cell-title">MỤC TIÊU DÀI HẠN</div>
+          <div class="info-cell-text">Dùng AI để <em>phát triển</em> kỹ năng, không phải để <em>thay thế</em> quá trình học</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;">
+      <div class="screenshot-frame">
+        <div class="screenshot-bar">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        </div>
+        <div class="screenshot-content">
+          <!--
+            ẢNH 19: Infographic được thiết kế bằng công cụ bên ngoài (Canva / Adobe Express)
+            - Thêm thẻ <img src="infographic-ai-responsible.png" alt="Infographic AI có trách nhiệm" />
+            - Đây là file infographic bạn thiết kế bằng tay trên Canva/Adobe, khác với infographic HTML ở trên
+            - Kích thước khuyến nghị: 800×1200px (dạng poster dọc)
+          -->
+          <img src = "img/6.1.png"/>
+          
+        </div>
+      </div>
+      <p class="screenshot-caption">Hình 6.1 — Infographic "Sử dụng AI có trách nhiệm" (thiết kế trên Canva)</p>
+    </div>
+  </section>
+
+  <!-- =============================================
+       TỔNG KẾT & ĐÁNH GIÁ BẢN THÂN
+  ============================================= -->
+  <section id="conclusion">
+    <div class="section-header">
+      <div class="section-number">07</div>
+      <div class="section-meta">
+        <div class="section-eyebrow">Tổng kết</div>
+        <h2 class="section-title">Nhìn lại & Đánh giá Bản thân</h2>
+      </div>
+    </div>
+
+    <div class="conclusion-grid">
+      <div class="conclusion-text">
+        <p>
+          Qua học phần Kỹ Năng Số, tôi đã trải qua hành trình từ một người dùng máy tính thụ động thành người biết <em>chủ động tổ chức, tìm kiếm và tạo ra</em> nội dung số một cách có chủ đích. Sáu nhiệm vụ không chỉ là bài tập kỹ thuật — chúng phản ánh 6 chiều của năng lực số trong thế giới học thuật hiện đại.
+        </p>
+        <p>
+          Thách thức lớn nhất tôi gặp là <strong>Nhiệm vụ 3 (Prompt Engineering)</strong>: nhận ra rằng "nói chuyện với AI" là một kỹ năng thực sự, không phải chỉ là gõ câu hỏi. Phải thử nghiệm và thất bại nhiều lần mới hiểu được tại sao cùng một mục tiêu nhưng cách diễn đạt khác nhau cho kết quả hoàn toàn khác.
+        </p>
+        <p>
+          Bài học đáng giá nhất đến từ <strong>Nhiệm vụ 6 (AI có trách nhiệm)</strong>: khi nghiên cứu chính sách và xây dựng nguyên tắc cá nhân, tôi buộc phải đối mặt thành thật với cách tôi đang dùng AI trong học tập. Điều đó thay đổi quan điểm của tôi về công cụ AI — từ "phần mềm làm thay" thành "đối tác tư duy".
+        </p>
+        <p>
+          Trong tương lai, tôi dự định ứng dụng Prompt Engineering vào nghiên cứu khoa học, sử dụng hệ thống quản lý tệp tin để tổ chức dữ liệu nghiên cứu, và tích cực đóng góp trong các dự án nhóm thông qua công cụ hợp tác trực tuyến đã thực hành.
+        </p>
+      </div>
+
+      <div>
+        <h3 style="font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-family:var(--font-mono);color:rgba(255,255,255,0.4);margin-bottom:1.5rem;">Tự đánh giá mức độ thành thạo</h3>
+        <div class="skills-chart">
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Quản lý tệp &amp; thư mục</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:90%;"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Tìm kiếm &amp; đánh giá thông tin</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:80%;"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Prompt Engineering</span>
+              <span>75%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:75%;"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Công cụ hợp tác trực tuyến</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:85%;"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Sáng tạo nội dung với AI</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:70%;"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">
+              <span>Tư duy đạo đức AI</span>
+              <span>82%</span>
+            </div>
+            <div class="skill-track"><div class="skill-fill" style="width:82%;"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bài học kinh nghiệm -->
+    <div class="lessons-grid">
+      <div class="lesson-card">
+        <div class="lesson-emoji">⚡</div>
+        <div class="lesson-title">Kỹ năng thực hành > Lý thuyết</div>
+        <div class="lesson-text">Không có gì thay thế được việc tự tay làm. Đọc về Trello và tự dùng Trello để quản lý dự án thật là hai trải nghiệm hoàn toàn khác nhau.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-emoji">🔄</div>
+        <div class="lesson-title">Iterative Learning</div>
+        <div class="lesson-text">Prompt Engineering dạy tôi rằng học tốt nhất là vòng lặp: thử → thất bại → phân tích → thử lại. Đây là tư duy quan trọng cho mọi kỹ năng mới.</div>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-emoji">🤝</div>
+        <div class="lesson-title">Hợp tác đòi hỏi hệ thống</div>
+        <div class="lesson-text">Làm việc nhóm hiệu quả không chỉ là "làm cùng nhau" mà cần quy trình rõ ràng, phân công minh bạch và công cụ phù hợp.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+  ============================================= -->
+  <footer>
+    <div class="footer-left">© 2025 — Nguyễn Trung Hiếu — Portfolio Kỹ Năng Số</div>
+    <div class="footer-right">Built with HTML &amp; Inner CSS</div>
+  </footer>
+
+</body>
+</html>
